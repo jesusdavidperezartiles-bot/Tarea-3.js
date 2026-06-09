@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Calculadora</title>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gray-100">
+    <form action="#" class="bg-white p-8 rounded shadow-md w-80 space-y-4">
+        <h1 class="text-2xl font-bold text-center">Calculadora</h1>
+
+        <div>
+            <label for="numero_1" class="block text-sm font-medium">Numero 1</label>
+            <input type="number" id="numero_1" name="numero_1" class="w-full border rounded px-3 py-2 mt-1">
+        </div>
+
+        <div>
+            <label for="numero_2" class="block text-sm font-medium">Numero 2</label>
+            <input type="number" id="numero_2" name="numero_2" class="w-full border rounded px-3 py-2 mt-1">
+        </div>
+
+        <p id="resultado" class="text-center text-lg font-semibold text-gray-700">0</p>
+
+        <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btnSuma" class="bg-blue-500 text-white rounded py-2 hover:bg-blue-600 cursor-pointer">Suma</button>
+            <button type="button" id="btnResta" class="bg-red-500 text-white rounded py-2 hover:bg-red-600 cursor-pointer">Resta</button>
+            <button type="button" id="btnMultiplicar" class="bg-green-500 text-white rounded py-2 hover:bg-green-600 cursor-pointer">Multiplicar</button>
+            <button type="button" id="btnDivide" class="bg-yellow-500 text-white rounded py-2 hover:bg-yellow-600 cursor-pointer">Dividir</button>
+        </div>
+    </form>
+    <script src="funciones.js"></script>
+</body>
+</html>
