@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: #16213e;
+            padding: 2rem;
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            width: 90%;
+            max-width: 380px;
+        }
+        .display {
+            background: #0f3460;
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+        }
+        input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #e0e0e0;
+            font-size: 2rem;
+            font-weight: 300;
+            text-align: right;
+            outline: none;
+        }
+        input::placeholder {
+            color: #4a6fa5;
+            font-weight: 300;
+        }
+        .btn {
+            width: 100%;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: #e94560;
+            color: #fff;
+            transition: all 0.2s;
+            margin-bottom: 1.2rem;
+        }
+        .btn:hover {
+            background: #ff6b81;
+            transform: translateY(-1px);
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+        .result-box {
+            background: #0f3460;
+            border-radius: 20px;
+            padding: 1.2rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .result-box::-webkit-scrollbar {
+            width: 4px;
+        }
+        .result-box::-webkit-scrollbar-thumb {
+            background: #e94560;
+            border-radius: 4px;
+        }
+        #resultado {
+            color: #a8d8ea;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            font-family: "SF Mono", "Fira Code", monospace;
+        }
+        #resultado span {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            margin: 0.1rem 0;
+            background: rgba(233, 69, 96, 0.1);
+            border-radius: 8px;
+        }
+        .badge {
+            text-align: center;
+            color: #4a6fa5;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="display">
+            <input type="number" id="numero" placeholder="0" autofocus>
+        </div>
+        <button class="btn" id="btnCalcular">Calcular</button>
+        <div class="result-box">
+            <p id="resultado">Ingresa un número y presiona Calcular</p>
+        </div>
+        <div class="badge">✦ par / impar / primo ✦</div>
+    </div>
+    <script>
+        document.querySelector("#btnCalcular").addEventListener("click", () => {
+            const n = parseInt(document.querySelector("#numero").value)
+            if (isNaN(n) || n < 1) {
+                document.querySelector("#resultado").innerHTML = "Ingresa un número válido mayor a 0"
+                return
+            }
+
+            let salida = ""
+            for (let i = 1; i <= n; i++) {
+                const tipo = i % 2 === 0 ? "par" : "impar"
+                let esPrimo = i >= 2
+                for (let j = 2; j <= Math.sqrt(i); j++) {
+                    if (i % j === 0) { esPrimo = false; break }
+                }
+                salida += `<span>${i} → ${tipo}${esPrimo ? " · primo" : ""}</span><br>`
+            }
+
+            document.querySelector("#resultado").innerHTML = salida
+        })
+
+        document.querySelector("#numero").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") document.querySelector("#btnCalcular").click()
+        })
+    </script>
+</body>
+</html>
